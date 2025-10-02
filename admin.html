@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SchoolDekho | Admin Dashboard</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f4f4; }
+    header { background: #203a43; color: white; padding: 15px; text-align: center; }
+    .container { max-width: 1000px; margin: auto; padding: 20px; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+    table, th, td { border: 1px solid #333; }
+    th, td { padding: 10px; text-align: left; }
+    .btn { padding: 6px 12px; border: none; cursor: pointer; }
+    .btn-add { background: green; color: white; }
+    .btn-edit { background: blue; color: white; }
+    .btn-delete { background: red; color: white; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Admin Dashboard</h1>
+  </header>
+  <div class="container">
+    <h2>Schools Management</h2>
+    <button class="btn btn-add" onclick="addSchool()">Add New School</button>
+    <table id="schoolsTable">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Board</th>
+          <th>City</th>
+          <th>State</th>
+          <th>Fees</th>
+          <th>Rating</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="schoolsBody"></tbody>
+    </table>
+  </div>
+
+  <script>
+    // Fetch data from backend (PHP/Node connected to SQL)
+    async function loadSchools() {
+      let response = await fetch("api/get_schools.php"); 
+      let schools = await response.json();
+
+      let body = document.getElementById("schoolsBody");
+      body.innerHTML = "";
+      schools.forEach(school => {
+        body.innerHTML += `
+          <tr>
+            <td>${school.id}</td>
+            <td>${school.name}</td>
+            <td>${school.board}</td>
+            <td>${school.city}</td>
+            <td>${school.state}</td>
+            <td>${school.fees_range}</td>
+            <td>${school.rating}</td>
+            <td>
+              <button class="btn btn-edit" onclick="editSchool(${school.id})">Edit</button>
+              <button class="btn btn-delete" onclick="deleteSchool(${school.id})">Delete</button>
+            </td>
+          </tr>
+        `;
+      });
+    }
+
+    function addSchool() {
+      window.location.href = "add_school.html";
+    }
+    function editSchool(id) {
+      window.location.href = "edit_school.html?id=" + id;
+    }
+    async function deleteSchool(id) {
+      if(confirm("Are you sure you want to delete this school?")) {
+        await fetch("api/delete_school.php?id=" + id);
+        loadSchools();
+      }
+    }
+
+    loadSchools();
+  </script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SchoolDheko | Auth</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body class="auth-body">
+
+  <div class="auth-container">
+    <h1><span>School</span>Dheko</h1>
+    <p class="subtitle">Join us to explore the best schools</p>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab-btn" id="loginTab" onclick="showForm('login')">Login</button>
+      <button class="tab-btn active" id="registerTab" onclick="showForm('register')">Register</button>
+    </div>
+
+    <!-- Login Form -->
+    <form id="loginForm" class="auth-form hidden" onsubmit="return goToMain()">
+      <div class="input-group">
+        <input type="email" placeholder="Email" required>
+      </div>
+      <div class="input-group">
+        <input type="password" placeholder="Password" required>
+      </div>
+      <button type="submit" class="btn">Login</button>
+    </form>
+
+    <!-- Register Form -->
+    <form id="registerForm" class="auth-form" onsubmit="return goToLogin()">
+      <div class="input-group">
+        <input type="text" placeholder="Full Name" required>
+      </div>
+      <div class="input-group">
+        <input type="email" placeholder="Email" required>
+      </div>
+      <div class="input-group">
+        <input type="password" placeholder="Password" required>
+      </div>
+      <div class="input-group">
+        <input type="text" placeholder="City" required>
+      </div>
+      <button type="submit" class="btn">Register</button>
+    </form>
+  </div>
+
+  <script>
+    function showForm(form) {
+      document.getElementById('loginForm').classList.add('hidden');
+      document.getElementById('registerForm').classList.add('hidden');
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+
+      if (form === 'login') {
+        document.getElementById('loginForm').classList.remove('hidden');
+        document.getElementById('loginTab').classList.add('active');
+      } else {
+        document.getElementById('registerForm').classList.remove('hidden');
+        document.getElementById('registerTab').classList.add('active');
+      }
+    }
+
+    function goToLogin() {
+      // After registration → go to login
+      showForm('login');
+      return false;
+    }
+
+    function goToMain() {
+      // After login → go to main page
+      window.location.href = "main.html";
+      return false;
+    }
+  </script>
+</body>
+</html>
